@@ -4,593 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Revy — اكتشف المطعم من خلال تجارب الناس</title>
+  <title>Revy — تجارب المطاعم في الأردن</title>
 
   <meta
     name="description"
     content="Revy يجمع لك قصص وتجارب الناس مع المطاعم في مكان واحد."
   >
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --gold: #e7aa3c;
-      --gold-light: #fff0cf;
-      --dark: #202b36;
-      --text: #33404c;
-      --muted: #71808f;
-      --cream: #faf8f3;
-      --white: #ffffff;
-      --border: #e7dfd2;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Arial,
-        sans-serif;
-
-      background: var(--cream);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    button,
-    input {
-      font-family: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    /* =========================
-       HEADER
-    ========================== */
-
-    header {
-      width: 100%;
-      padding: 20px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 34px;
-      font-weight: 900;
-      color: var(--gold);
-      letter-spacing: -1px;
-    }
-
-    .login-button {
-      border: none;
-      background: var(--dark);
-      color: white;
-      padding: 12px 22px;
-      border-radius: 30px;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .login-button:hover {
-      opacity: 0.9;
-    }
-
-    /* =========================
-       HERO
-    ========================== */
-
-    .hero {
-      min-height: 620px;
-      padding: 70px 20px 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .hero-content {
-      width: 100%;
-      max-width: 900px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--gold-light);
-      color: #94661e;
-      padding: 10px 20px;
-      border-radius: 30px;
-      font-weight: 700;
-      margin-bottom: 28px;
-    }
-
-    .hero h1 {
-      font-size: clamp(42px, 8vw, 78px);
-      line-height: 1.25;
-      color: var(--dark);
-      margin-bottom: 25px;
-      font-weight: 900;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero-description {
-      max-width: 760px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 20px;
-      line-height: 2;
-    }
-
-    /* =========================
-       SEARCH
-    ========================== */
-
-    .search-box {
-      width: 100%;
-      max-width: 700px;
-      margin: 40px auto 0;
-
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 55px;
-
-      padding: 8px;
-
-      display: flex;
-      align-items: center;
-
-      box-shadow: 0 15px 45px rgba(40, 35, 25, 0.08);
-    }
-
-    .search-box input {
-      flex: 1;
-      min-width: 0;
-
-      border: none;
-      outline: none;
-
-      background: transparent;
-
-      padding: 16px 22px;
-
-      font-size: 17px;
-      color: var(--dark);
-
-      text-align: right;
-    }
-
-    .search-box input::placeholder {
-      color: #a5adb5;
-    }
-
-    .search-button {
-      border: none;
-      background: var(--gold);
-      color: var(--dark);
-
-      padding: 15px 28px;
-
-      border-radius: 45px;
-
-      font-size: 16px;
-      font-weight: 800;
-
-      white-space: nowrap;
-    }
-
-    /* =========================
-       SECTIONS
-    ========================== */
-
-    .section {
-      width: 100%;
-      max-width: 1200px;
-
-      margin: 0 auto;
-      padding: 55px 20px;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      margin-bottom: 25px;
-      gap: 15px;
-    }
-
-    .section-title {
-      font-size: 28px;
-      font-weight: 900;
-      color: var(--dark);
-    }
-
-    .section-link {
-      color: #9a6c22;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    /* =========================
-       CITY FILTER
-    ========================== */
-
-    .city-filter {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-
-      scrollbar-width: none;
-    }
-
-    .city-filter::-webkit-scrollbar {
-      display: none;
-    }
-
-    .city-button {
-      border: 1px solid var(--border);
-      background: white;
-
-      color: var(--text);
-
-      padding: 10px 20px;
-      border-radius: 25px;
-
-      white-space: nowrap;
-      font-weight: 700;
-    }
-
-    .city-button.active {
-      background: var(--gold);
-      color: var(--dark);
-      border-color: var(--gold);
-    }
-
-    /* =========================
-       RESTAURANT CARDS
-    ========================== */
-
-    .restaurant-grid {
-      display: grid;
-
-      grid-template-columns:
-        repeat(auto-fit, minmax(230px, 1fr));
-
-      gap: 20px;
-    }
-
-    .restaurant-card {
-      background: white;
-
-      border: 1px solid var(--border);
-      border-radius: 22px;
-
-      overflow: hidden;
-
-      box-shadow: 0 8px 25px rgba(40, 35, 25, 0.05);
-
-      transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-    }
-
-    .restaurant-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 15px 35px rgba(40, 35, 25, 0.09);
-    }
-
-    .restaurant-image {
-      height: 180px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      background:
-        linear-gradient(
-          135deg,
-          #f4d79d,
-          #fff5dc
-        );
-
-      font-size: 55px;
-    }
-
-    .restaurant-info {
-      padding: 18px;
-    }
-
-    .restaurant-name {
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--dark);
-      margin-bottom: 5px;
-    }
-
-    .restaurant-location {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-
-    .restaurant-rating {
-      color: #b77d20;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    /* =========================
-       REVIEWS
-    ========================== */
-
-    .review-grid {
-      display: grid;
-
-      grid-template-columns:
-        repeat(auto-fit, minmax(260px, 1fr));
-
-      gap: 20px;
-    }
-
-    .review-card {
-      background: white;
-
-      border: 1px solid var(--border);
-      border-radius: 22px;
-
-      padding: 20px;
-
-      box-shadow: 0 8px 25px rgba(40, 35, 25, 0.05);
-    }
-
-    .review-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-
-      margin-bottom: 15px;
-    }
-
-    .review-avatar {
-      width: 44px;
-      height: 44px;
-
-      border-radius: 50%;
-
-      background: var(--gold-light);
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      font-size: 21px;
-    }
-
-    .review-author {
-      font-weight: 800;
-      color: var(--dark);
-    }
-
-    .review-restaurant {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .review-text {
-      color: var(--text);
-      line-height: 1.8;
-    }
-
-    /* =========================
-       CTA
-    ========================== */
-
-    .cta {
-      margin: 50px auto;
-      max-width: 1000px;
-
-      background: var(--dark);
-      color: white;
-
-      border-radius: 30px;
-
-      padding: 55px 25px;
-
-      text-align: center;
-    }
-
-    .cta h2 {
-      font-size: 32px;
-      margin-bottom: 15px;
-    }
-
-    .cta p {
-      color: #d6dce1;
-      margin-bottom: 25px;
-    }
-
-    .cta-button {
-      border: none;
-
-      background: var(--gold);
-      color: var(--dark);
-
-      padding: 13px 25px;
-
-      border-radius: 30px;
-
-      font-weight: 800;
-      font-size: 15px;
-    }
-
-    /* =========================
-       FOOTER
-    ========================== */
-
-    footer {
-      margin-top: 50px;
-
-      border-top: 1px solid var(--border);
-
-      padding: 35px 20px;
-
-      text-align: center;
-
-      color: var(--muted);
-    }
-
-    .footer-logo {
-      color: var(--gold);
-      font-weight: 900;
-      font-size: 25px;
-      margin-bottom: 8px;
-    }
-
-    .footer-links {
-      margin-top: 15px;
-
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    /* =========================
-       MOBILE
-    ========================== */
-
-    @media (max-width: 600px) {
-
-      header {
-        padding: 18px;
-      }
-
-      .logo {
-        font-size: 30px;
-      }
-
-      .login-button {
-        padding: 10px 17px;
-        font-size: 14px;
-      }
-
-      .hero {
-        min-height: auto;
-        padding: 45px 18px 65px;
-      }
-
-      .badge {
-        font-size: 14px;
-      }
-
-      .hero-description {
-        font-size: 17px;
-      }
-
-      .search-box {
-        border-radius: 25px;
-      }
-
-      .search-box input {
-        padding: 13px;
-        font-size: 15px;
-      }
-
-      .search-button {
-        padding: 13px 18px;
-      }
-
-      .section {
-        padding: 40px 18px;
-      }
-
-      .section-title {
-        font-size: 23px;
-      }
-
-      .restaurant-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-
-      .restaurant-image {
-        height: 130px;
-        font-size: 42px;
-      }
-
-      .restaurant-info {
-        padding: 13px;
-      }
-
-      .restaurant-name {
-        font-size: 16px;
-      }
-
-      .restaurant-location {
-        font-size: 12px;
-      }
-
-      .cta {
-        margin: 30px 18px;
-        padding: 40px 20px;
-      }
-
-      .cta h2 {
-        font-size: 26px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- =========================
-       HEADER
-  ========================== -->
-
+  <!-- Header -->
   <header>
-
-    <div class="logo">
-      Revy
-    </div>
+    <div class="logo">Revy</div>
 
     <button class="login-button">
       تسجيل الدخول
     </button>
-
   </header>
 
 
-  <!-- =========================
-       HERO
-  ========================== -->
-
+  <!-- Main -->
   <main>
 
+    <!-- Hero -->
     <section class="hero">
 
       <div class="hero-content">
@@ -606,33 +45,25 @@
         </h1>
 
         <p class="hero-description">
-
           Revy يجمع لك قصص وتجارب الناس مع المطاعم في مكان واحد،
           من تقييمات الزبائن إلى فيديوهات وتجارب صُنّاع المحتوى،
           حتى تختار مطعمك القادم وأنت عارف شو ينتظرك.
-
           <br><br>
-
           لأن كل مطعم إله قصة، وكل تجربة ممكن تساعد شخصًا ثانيًا
           ياخذ قرار أفضل.
-
         </p>
 
-
-        <!-- SEARCH -->
-
+        <!-- Search -->
         <div class="search-box">
 
           <input
             type="search"
             id="restaurantSearch"
             placeholder="ابحث عن مطعم في الأردن..."
+            autocomplete="off"
           >
 
-          <button
-            class="search-button"
-            onclick="searchRestaurant()"
-          >
+          <button class="search-button">
             بحث 🔎
           </button>
 
@@ -643,10 +74,7 @@
     </section>
 
 
-    <!-- =========================
-         CITIES
-    ========================== -->
-
+    <!-- Cities -->
     <section class="section">
 
       <div class="section-header">
@@ -692,10 +120,7 @@
     </section>
 
 
-    <!-- =========================
-         RESTAURANTS
-    ========================== -->
-
+    <!-- Restaurants -->
     <section class="section">
 
       <div class="section-header">
@@ -817,10 +242,7 @@
     </section>
 
 
-    <!-- =========================
-         TOP REVIEWS
-    ========================== -->
-
+    <!-- Reviews -->
     <section class="section">
 
       <div class="section-header">
@@ -929,10 +351,7 @@
     </section>
 
 
-    <!-- =========================
-         CTA
-    ========================== -->
-
+    <!-- CTA -->
     <section class="cta">
 
       <h2>
@@ -952,10 +371,7 @@
   </main>
 
 
-  <!-- =========================
-       FOOTER
-  ========================== -->
-
+  <!-- Footer -->
   <footer>
 
     <div class="footer-logo">
@@ -987,58 +403,8 @@
   </footer>
 
 
-  <!-- =========================
-       JAVASCRIPT
-  ========================== -->
-
-  <script>
-
-    function searchRestaurant() {
-
-      const input =
-        document.getElementById("restaurantSearch");
-
-      const value =
-        input.value.trim();
-
-      if (!value) {
-
-        alert("اكتب اسم المطعم أولاً 🔎");
-
-        input.focus();
-
-        return;
-      }
-
-      alert(
-        "بحث Revy عن: " + value +
-        "\\n\\nسنربط البحث بقاعدة بيانات المطاعم في الخطوة القادمة."
-      );
-    }
-
-
-    // اختيار المدينة
-
-    const cityButtons =
-      document.querySelectorAll(".city-button");
-
-    cityButtons.forEach(function(button) {
-
-      button.addEventListener("click", function() {
-
-        cityButtons.forEach(function(item) {
-
-          item.classList.remove("active");
-
-        });
-
-        button.classList.add("active");
-
-      });
-
-    });
-
-  </script>
+  <!-- JavaScript -->
+  <script src="app.js"></script>
 
 </body>
 </html>
